@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biodarix Lifesciences LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0c10;
+  --bg2:#0f1218;
+  --bg3:#141820;
+  --text:#e8e6e1;
+  --text-dim:#8a8d96;
+  --accent:#3dd6c8;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',Helvetica,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7;overflow-x:hidden}
+::selection{background:var(--accent);color:var(--bg)}
+
+body::after{
+  content:'';position:fixed;top:0;left:0;width:100%;height:100%;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:0.5;
+}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(10,12,16,0.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(61,214,200,0.06);
+}
+.nav-logo{font-family:var(--serif);font-size:1.35rem;font-weight:600;letter-spacing:0.03em}
+.nav-logo span{color:var(--accent);font-weight:300}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  color:var(--text-dim);text-decoration:none;font-size:0.82rem;
+  letter-spacing:0.12em;text-transform:uppercase;font-weight:500;
+  transition:color 0.3s;position:relative;
+}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width 0.3s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 3rem 4rem;position:relative;overflow:hidden}
+.hero-bg{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  background:radial-gradient(ellipse 80% 60% at 70% 40%,rgba(61,214,200,0.04) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 80% at 20% 80%,rgba(212,165,116,0.03) 0%,transparent 50%);
+}
+.hero-grid{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  background-image:linear-gradient(rgba(61,214,200,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(61,214,200,0.03) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 70% 60% at 60% 50%,black 0%,transparent 70%);
+}
+.hero-content{position:relative;max-width:900px}
+.hero-eyebrow{
+  font-family:var(--mono);font-size:0.72rem;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:2rem;
+  display:flex;align-items:center;gap:1rem;
+  opacity:0;animation:fadeUp 0.8s 0.3s forwards;
+}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--accent)}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(2.8rem,5.5vw,4.8rem);
+  font-weight:300;line-height:1.12;margin-bottom:2rem;
+  opacity:0;animation:fadeUp 0.8s 0.5s forwards;
+}
+.hero h1 em{font-style:italic;color:var(--accent);font-weight:400}
+.hero-sub{
+  font-size:1.1rem;color:var(--text-dim);max-width:600px;
+  line-height:1.8;margin-bottom:3rem;font-weight:300;
+  opacity:0;animation:fadeUp 0.8s 0.7s forwards;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:0.75rem;
+  padding:1rem 2.5rem;border:1px solid var(--accent);
+  color:var(--accent);text-decoration:none;font-size:0.82rem;
+  letter-spacing:0.15em;text-transform:uppercase;font-weight:500;
+  transition:all 0.4s;position:relative;overflow:hidden;
+  opacity:0;animation:fadeUp 0.8s 0.9s forwards;
+}
+.hero-cta::before{content:'';position:absolute;top:0;left:0;width:0;height:100%;background:var(--accent);transition:width 0.4s;z-index:0}
+.hero-cta:hover::before{width:100%}
+.hero-cta:hover{color:var(--bg)}
+.hero-cta span,.hero-cta svg{position:relative;z-index:1}
+.hero-cta:hover svg{transform:translateX(4px)}
+
+.molecule{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:400px;height:400px;opacity:0.08}
+.molecule circle{fill:none;stroke:var(--accent);stroke-width:1}
+.molecule line{stroke:var(--accent);stroke-width:0.5;opacity:0.6}
+
+section{padding:7rem 3rem}
+.section-label{
+  font-family:var(--mono);font-size:0.7rem;letter-spacing:0.3em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:1rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.section-label::before{content:'';width:30px;height:1px;background:var(--accent)}
+.section-title{font-family:var(--serif);font-size:clamp(2rem,3.5vw,3rem);font-weight:300;line-height:1.2;margin-bottom:1.5rem}
+.section-title em{font-style:italic;color:var(--accent);font-weight:400}
+
+.about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;max-width:1200px;margin:0 auto;align-items:start}
+.about-text{color:var(--text-dim);font-size:0.95rem;line-height:1.9;font-weight:300}
+.about-text p+p{margin-top:1.5rem}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem}
+.stat{padding:1.5rem;border:1px solid rgba(61,214,200,0.08);background:rgba(61,214,200,0.02)}
+.stat-num{font-family:var(--serif);font-size:2.5rem;font-weight:300;color:var(--accent);line-height:1}
+.stat-label{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-dim);margin-top:0.5rem}
+
+.expertise{max-width:1200px;margin:0 auto}
+.expertise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(61,214,200,0.06);margin-top:3rem}
+.exp-card{background:var(--bg);padding:2.5rem;transition:background 0.4s;position:relative}
+.exp-card:hover{background:var(--bg3)}
+.exp-card::before{content:'';position:absolute;top:0;left:0;width:0;height:2px;background:var(--accent);transition:width 0.6s}
+.exp-card:hover::before{width:100%}
+.exp-icon{
+  width:40px;height:40px;margin-bottom:1.5rem;border:1px solid rgba(61,214,200,0.2);
+  display:flex;align-items:center;justify-content:center;color:var(--accent);
+  font-family:var(--mono);font-size:0.7rem;letter-spacing:0.1em;
+}
+.exp-card h3{font-family:var(--serif);font-size:1.3rem;font-weight:400;margin-bottom:0.75rem}
+.exp-card p{font-size:0.85rem;color:var(--text-dim);line-height:1.7;font-weight:300}
+
+.credentials{
+  padding:4rem 0;border-top:1px solid rgba(61,214,200,0.06);
+  border-bottom:1px solid rgba(61,214,200,0.06);overflow:hidden;background:var(--bg2);
+}
+.cred-track{display:flex;gap:4rem;animation:scroll 30s linear infinite;white-space:nowrap}
+.cred-item{
+  font-family:var(--serif);font-size:1.1rem;color:var(--text-dim);
+  font-weight:300;font-style:italic;flex-shrink:0;
+  display:flex;align-items:center;gap:1.5rem;
+}
+.cred-dot{color:var(--accent);font-size:1.5rem;font-style:normal}
+
+.founder-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:340px 1fr;gap:5rem;align-items:start}
+.founder-img{
+  aspect-ratio:3/4;background:var(--bg3);position:relative;
+  border:1px solid rgba(61,214,200,0.08);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.founder-img-placeholder{font-family:var(--serif);font-size:5rem;font-weight:300;color:rgba(61,214,200,0.15)}
+.founder-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(transparent,var(--bg))}
+.founder-bio h3{font-family:var(--serif);font-size:2rem;font-weight:400;margin-bottom:0.25rem}
+.founder-bio .role{font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:2rem}
+.founder-bio p{color:var(--text-dim);font-size:0.95rem;line-height:1.9;font-weight:300}
+.founder-bio p+p{margin-top:1.25rem}
+.founder-affiliations{margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(61,214,200,0.08)}
+.founder-affiliations h4{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:1rem}
+.affil-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+.affil-tag{padding:0.4rem 1rem;border:1px solid rgba(61,214,200,0.1);font-size:0.75rem;color:var(--text-dim);letter-spacing:0.05em}
+
+.approach{background:var(--bg2)}
+.approach-inner{max-width:1200px;margin:0 auto}
+.approach-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(61,214,200,0.06);margin-top:3rem;counter-reset:step}
+.step{background:var(--bg2);padding:2.5rem 2rem;counter-increment:step}
+.step::before{content:counter(step,decimal-leading-zero);font-family:var(--mono);font-size:0.7rem;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:1.5rem}
+.step h3{font-family:var(--serif);font-size:1.15rem;font-weight:400;margin-bottom:0.75rem}
+.step p{font-size:0.82rem;color:var(--text-dim);line-height:1.7;font-weight:300}
+
+.contact-inner{max-width:800px;margin:0 auto;text-align:center}
+.contact .section-label{justify-content:center}
+.contact .section-label::before{display:none}
+.contact-sub{color:var(--text-dim);font-size:1rem;margin-bottom:3rem;font-weight:300}
+.contact-link{
+  font-family:var(--serif);font-size:clamp(1.4rem,2.5vw,2rem);
+  font-weight:300;color:var(--accent);text-decoration:none;
+  border-bottom:1px solid rgba(61,214,200,0.2);padding-bottom:0.25rem;transition:border-color 0.3s;
+}
+.contact-link:hover{border-color:var(--accent)}
+.contact-details{margin-top:3rem;display:flex;justify-content:center;gap:4rem;font-size:0.82rem;color:var(--text-dim)}
+.contact-details span{display:flex;flex-direction:column;gap:0.25rem}
+.contact-details strong{font-weight:500;color:var(--text);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase}
+
+footer{padding:2.5rem 3rem;border-top:1px solid rgba(61,214,200,0.06);display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;color:var(--text-dim);letter-spacing:0.05em}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}.nav-links{display:none}
+  section{padding:4rem 1.5rem}.hero{padding:6rem 1.5rem 3rem}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .expertise-grid{grid-template-columns:1fr}
+  .founder-inner{grid-template-columns:1fr;gap:2rem}.founder-img{max-width:280px}
+  .approach-steps{grid-template-columns:1fr 1fr}
+  .contact-details{flex-direction:column;gap:1.5rem;align-items:center}
+  .molecule{display:none}
+}
+@media(max-width:600px){.about-stats{grid-template-columns:1fr}.approach-steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Biodarix<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#founder">Founder</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <svg class="molecule" viewBox="0 0 400 400">
+    <circle cx="200" cy="160" r="30"/><circle cx="280" cy="220" r="22"/>
+    <circle cx="150" cy="260" r="26"/><circle cx="310" cy="310" r="18"/>
+    <circle cx="120" cy="160" r="16"/><circle cx="240" cy="320" r="20"/>
+    <line x1="200" y1="160" x2="280" y2="220"/><line x1="200" y1="160" x2="150" y2="260"/>
+    <line x1="280" y1="220" x2="310" y2="310"/><line x1="150" y1="260" x2="240" y2="320"/>
+    <line x1="200" y1="160" x2="120" y2="160"/><line x1="280" y1="220" x2="240" y2="320"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Drug Discovery &amp; Life Sciences Advisory</div>
+    <h1>Translating molecular <em>insight</em> into therapeutic <em>impact</em></h1>
+    <p class="hero-sub">Biodarix Lifesciences partners with biotech and pharmaceutical organizations to accelerate drug discovery programs through three decades of medicinal chemistry expertise, from target validation to clinical candidates.</p>
+    <a href="#contact" class="hero-cta">
+      <span>Start a Conversation</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">About</div>
+      <h2 class="section-title">Where deep science meets <em>strategic clarity</em></h2>
+      <div class="about-text">
+        <p>Biodarix Lifesciences LLC is a Tucson-based drug discovery and life sciences consultancy founded on the principle that the most impactful therapeutic programs are built at the intersection of rigorous medicinal chemistry, modern cheminformatics, and strategic vision.</p>
+        <p>We bring hands-on experience from global pharmaceutical pipelines spanning oncology, cystic fibrosis, cardiovascular disease, and diabetes, delivering guidance that is both scientifically grounded and commercially aware.</p>
+        <p>From early-stage target evaluation to lead optimization and clinical candidate selection, Biodarix provides the expertise that transforms promising biology into viable drug programs.</p>
+      </div>
+    </div>
+    <div>
+      <div class="about-stats">
+        <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Years in Pharma &amp; Biotech</div></div>
+        <div class="stat"><div class="stat-num">4</div><div class="stat-label">Major Therapeutic Areas</div></div>
+        <div class="stat"><div class="stat-num">PhD</div><div class="stat-label">Chemistry, Goethe University</div></div>
+        <div class="stat"><div class="stat-num">FDA</div><div class="stat-label">Pipeline Contributions</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="expertise">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">Core <em>disciplines</em></h2>
+    <div class="expertise-grid">
+      <div class="exp-card">
+        <div class="exp-icon">MC</div>
+        <h3>Medicinal Chemistry</h3>
+        <p>Structure-activity relationship optimization, lead generation, and multi-parameter compound design across diverse target classes including kinases, GTPases, and ion channels.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">DD</div>
+        <h3>Drug Discovery Strategy</h3>
+        <p>End-to-end program leadership from hit identification through candidate nomination, with proven delivery of novel compounds to pharmaceutical pipelines including Factor Xa inhibitors and CFTR correctors.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">CI</div>
+        <h3>Cheminformatics</h3>
+        <p>Data-driven decision making through computational chemistry, TIBCO Spotfire analytics, Pipeline Pilot programming, and custom database design for compound registration, LIMS, and portfolio tracking.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">ON</div>
+        <h3>Oncology &amp; K-RAS</h3>
+        <p>Deep expertise in molecular recognition and biological modulation, with pioneering work on K-RAS membrane localization and substrate masking approaches to previously undruggable targets.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">CF</div>
+        <h3>Cystic Fibrosis</h3>
+        <p>Leadership of multi-party alliance drug discovery programs targeting dF508-CFTR correction, delivering novel small molecule correctors addressing premature translation termination mutations.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">SA</div>
+        <h3>Startup Advisory</h3>
+        <p>NSF-sponsored mentorship of early-stage life sciences ventures through customer discovery, product positioning, and go-to-market evaluation, connecting science to commercialization pathways.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="credentials">
+  <div class="cred-track">
+    <span class="cred-item">Columbia University Post-Doctoral Fellow <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">Sanofi <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">Icagen <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">Cold Spring Harbor Laboratory <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">Aventis <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">Desert Angels <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">University of Arizona <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">Metfora <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">Zafrens <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">AgrEvo <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">Columbia University Post-Doctoral Fellow <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">Sanofi <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">Icagen <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">Cold Spring Harbor Laboratory <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">Aventis <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">Desert Angels <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">University of Arizona <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">Metfora <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">Zafrens <span class="cred-dot">&middot;</span></span>
+    <span class="cred-item">AgrEvo <span class="cred-dot">&middot;</span></span>
+  </div>
+</div>
+
+<section class="founder" id="founder">
+  <div class="founder-inner">
+    <div class="founder-img">
+      <div class="founder-img-placeholder">PN</div>
+    </div>
+    <div class="founder-bio">
+      <div class="section-label">Founder</div>
+      <h3>Dr. Peter Nestler</h3>
+      <div class="role">CEO &amp; Founder</div>
+      <p>Dr. Peter Nestler brings over three decades of experience spanning academic research and global pharmaceutical drug discovery. After earning his PhD in Chemistry from Goethe University Frankfurt and completing a post-doctoral fellowship at Columbia University, he built a career leading medicinal chemistry and drug discovery programs at some of the world's most recognized institutions.</p>
+      <p>At Sanofi, he served as Project Leader and Alliance Manager for multi-party drug discovery programs in cystic fibrosis and managed the Sanofi Compound Collections. At Icagen, he designed and implemented proprietary compound registration systems and led cheminformatics infrastructure. His faculty appointment at Cold Spring Harbor Laboratory grounded his work in the rigorous intersection of chemistry and biology.</p>
+      <p>His research on molecular recognition in biological systems, including pioneering work on masking the CaaX-box of K-RAS to selectively prevent membrane localization, has contributed to the broader understanding of drugging previously intractable oncogenic targets.</p>
+      <p>Today, through Biodarix Lifesciences and his role as a Subject Matter Expert at the University of Arizona Center for Innovation, Dr. Nestler bridges deep scientific expertise with practical guidance for emerging life sciences ventures.</p>
+      <div class="founder-affiliations">
+        <h4>Affiliations &amp; Engagements</h4>
+        <div class="affil-tags">
+          <span class="affil-tag">Desert Angels</span>
+          <span class="affil-tag">UofA Center for Innovation</span>
+          <span class="affil-tag">Metfora (Scientific Advisor)</span>
+          <span class="affil-tag">Zafrens (Co-Founder)</span>
+          <span class="affil-tag">Chemical Angel Network</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="approach-inner">
+    <div class="section-label">Approach</div>
+    <h2 class="section-title">How we <em>work</em></h2>
+    <div class="approach-steps">
+      <div class="step"><h3>Assess</h3><p>Comprehensive evaluation of your target biology, chemical matter, and program objectives to identify the critical path forward.</p></div>
+      <div class="step"><h3>Strategize</h3><p>Design a medicinal chemistry strategy informed by decades of SAR experience, cheminformatics analysis, and competitive landscape awareness.</p></div>
+      <div class="step"><h3>Execute</h3><p>Hands-on guidance through lead generation, optimization, and candidate selection with rigorous data-driven decision making at every stage.</p></div>
+      <div class="step"><h3>Advance</h3><p>Position your program for the next milestone, whether that is partnership discussions, IND-enabling studies, or investor presentations.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's discuss your <em>program</em></h2>
+    <p class="contact-sub">Whether you are advancing an early-stage discovery program or seeking strategic guidance on an existing pipeline, we welcome the conversation.</p>
+    <a href="https://www.linkedin.com/company/biodarix-lifesciences-llc" target="_blank" rel="noopener" class="contact-link">Connect on LinkedIn &rarr;</a>
+    <div class="contact-details">
+      <span><strong>Location</strong>Tucson, Arizona</span>
+      <span><strong>Founded</strong>2020</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>&copy; 2026 Biodarix Lifesciences LLC. All rights reserved.</span>
+  <span>Tucson, AZ</span>
+</footer>
+
+</body>
+</html>
